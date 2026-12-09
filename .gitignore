@@ -1,0 +1,23 @@
+# Gradle / Java
+.gradle/
+build/
+out/
+*.class
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Frontend (Node / Vite)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Ambiente / SO
+.env
+.DS_Store

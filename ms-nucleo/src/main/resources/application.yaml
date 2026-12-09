@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-nucleo
+  datasource:
+    url: ${DB_NUCLEO_URL:jdbc:postgresql://localhost:5432/linketinder_nucleo}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+services:
+  competencias:
+    url: ${MS_COMPETENCIAS_URL:http://localhost:8082}
