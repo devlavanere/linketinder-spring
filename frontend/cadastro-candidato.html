@@ -7,11 +7,15 @@
 </head>
 <body>
 <div class="form-container">
-  <h2>Novo Candidato</h2>
+  <h2>Novo Candidato — Etapa 1 de 2</h2>
   <form id="formCandidato">
     <div class="form-group">
-      <label for="nome">Nome Completo</label>
-      <input type="text" id="nome" class="input-form" placeholder="Ex: Sandubinha Silva" required>
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" class="input-form" placeholder="Ex: Beterraba" required>
+    </div>
+    <div class="form-group">
+      <label for="sobrenome">Sobrenome</label>
+      <input type="text" id="sobrenome" class="input-form" placeholder="Ex: Silva" required>
     </div>
     <div class="form-group">
       <label for="email">E-mail</label>
@@ -46,19 +50,7 @@
       <textarea id="descricao" class="input-form" rows="3" required></textarea>
     </div>
 
-    <div class="form-group">
-      <label>Competências Existentes (selecione uma ou mais)</label>
-      <div id="competencias-existentes" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-        <span style="color: #666; font-size: 13px;">Carregando competências...</span>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="competencias">Outras Competências (separadas por vírgula)</label>
-      <input type="text" id="competencias" class="input-form" placeholder="Ex: Java, Groovy, TypeScript">
-    </div>
-
-    <button type="submit" class="btn-submit" style="width: 100%;">Salvar Candidato</button>
+    <button type="submit" class="btn-submit" style="width: 100%;">Continuar para Competências →</button>
   </form>
   <a href="/index.html" style="display: block; text-align: center; margin-top: 15px;">Voltar para Home</a>
 </div>

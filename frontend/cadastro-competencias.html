@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Competências — Linketinder</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="form-container">
+    <h2>Competências e Níveis — Etapa 2 de 2</h2>
+    <p style="color: #555; font-size: 14px;">
+        Clique em uma competência sugerida ou digite uma nova, escolha o nível e adicione à sua lista.
+    </p>
+
+    <div class="form-group">
+        <label>Competências cadastradas na plataforma</label>
+        <div id="competencias-sugeridas" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <span style="color: #666; font-size: 13px;">Carregando competências...</span>
+        </div>
+    </div>
+
+    <form id="formAdicionarCompetencia" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px;">
+        <div style="flex: 2;">
+            <label for="nomeCompetencia">Competência</label>
+            <input type="text" id="nomeCompetencia" class="input-form" list="datalistCompetencias" placeholder="Ex: Spring Boot" required>
+            <datalist id="datalistCompetencias"></datalist>
+        </div>
+
+        <div style="flex: 1;">
+            <label for="nivelCompetencia">Nível</label>
+            <select id="nivelCompetencia" class="input-form">
+                <option value="BASICO">Básico</option>
+                <option value="MEDIO" selected>Médio</option>
+                <option value="AVANCADO">Avançado</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn" style="height: 40px;">+ Adicionar</button>
+    </form>
+
+    <div class="form-group">
+        <label>Competências selecionadas:</label>
+        <ul id="listaCompetenciasSelecionadas" style="list-style: none; padding: 0; margin: 10px 0;">
+            <li style="color: #666; font-size: 14px;">Nenhuma competência adicionada ainda.</li>
+        </ul>
+    </div>
+
+    <button id="btnSalvarCompetencias" class="btn-submit btn-empresa" style="width: 100%;">
+        Salvar Competências e Ir para Vagas →
+    </button>
+    <a href="/vagas.html" style="display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none;">Ir para Mural de Vagas</a>
+</div>
+<script type="module" src="/src/pages/cadastroCompetencias/cadastroCompetencias.ts"></script>
+</body>
+</html>

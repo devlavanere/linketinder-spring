@@ -1,8 +1,9 @@
 import type { IVaga } from '../models';
 import type { ICrudService } from './interfaces/ICrudService';
+import { NUCLEO_API_URL } from "../config/api.ts";
 
 export class VagaApiService implements ICrudService<IVaga> {
-    private readonly API_URL = 'http://localhost:8080/api/vagas';
+    private readonly API_URL = `${NUCLEO_API_URL}/vagas`;
 
     async listar(): Promise<IVaga[]> {
         try {

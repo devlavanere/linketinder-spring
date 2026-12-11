@@ -1,8 +1,9 @@
 import type { IUsuarioSessao } from '../models';
 import type { IAuthService } from './interfaces/IAuthService';
+import { NUCLEO_API_URL } from "../config/api.ts";
 
 export class AuthApiService implements IAuthService {
-    private readonly API_URL = 'http://localhost:8080/api/login';
+    private readonly API_URL = `${NUCLEO_API_URL}/login`;
     private readonly SESSION_KEY = 'linketinder_session';
 
     async login(email: string, senha: string): Promise<IUsuarioSessao | null> {
@@ -22,7 +23,7 @@ export class AuthApiService implements IAuthService {
                     tipo: dados.tipo,
                     nome: dados.nome
                 };
-                localStorage.setItem(this.SESSION_KEY, JSON.stringify(sessao));
+                this.salvarSessao(sessao);
                 return sessao;
             }
 
@@ -36,6 +37,10 @@ export class AuthApiService implements IAuthService {
             console.error('Erro de comunicação no login:', erro);
             throw erro;
         }
+    }
+
+    salvarSessao(sessao: IUsuarioSessao): void {
+        localStorage.setItem(this.SESSION_KEY, JSON.stringify(sessao));
     }
 
     getCurrentUser(): IUsuarioSessao | null {

@@ -54,6 +54,12 @@ export class DashboardController {
 
     private async renderizarCandidatos(): Promise<ICandidato[]> {
         const gridCandidatos = document.getElementById('lista-candidatos');
+        const rotuloNivel: Record<string, string> = {
+            BASICO: 'Básico',
+            MEDIO: 'Médio',
+            AVANCADO: 'Avançado'
+        };
+
         try {
             const candidatos = await this.candidatoService.listar();
 
@@ -62,7 +68,14 @@ export class DashboardController {
                     gridCandidatos.innerHTML = '<p>Nenhum candidato cadastrado ainda.</p>';
                 } else {
                     gridCandidatos.innerHTML = candidatos.map(candidato => {
-                        const tagsHTML = candidato.competencias.map(comp => `<span class="tag">${comp}</span>`).join('');
+                        const tagsHTML = (candidato.competenciasDetalhadas && candidato.competenciasDetalhadas.length > 0)
+                            ? candidato.competenciasDetalhadas
+                                .map(comp => `<span class="tag">${comp.nome} (${rotuloNivel[comp.nivel] ?? comp.nivel})</span>`)
+                                .join('')
+                            : candidato.competencias
+                                .map(comp => `<span class="tag">${comp}</span>`)
+                                .join('');
+
                         return `
                             <div class="card" title="Resumo Profissional:\n${candidato.descricao}\n\nOBS: A identidade será revelada apenas após o Match!">
                                 <h3>Candidato Anônimo</h3>

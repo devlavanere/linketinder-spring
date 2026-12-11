@@ -1,3 +1,5 @@
+export type NivelCompetencia = 'BASICO' | 'MEDIO' | 'AVANCADO';
+
 export interface IPessoa {
     id: string;
     nome: string;
@@ -14,6 +16,7 @@ export interface ICandidato extends IPessoa {
     cpf: string;
     dataNascimento?: string;
     pais?: string;
+    competenciasDetalhadas?: ICompetenciaNivel[];
 }
 
 export interface IEmpresa extends IPessoa {
@@ -83,4 +86,10 @@ export interface IRecrutadorCadastro {
     areaRecrutamento: string;
     descricao: string;
     idEmpresa: number;
+}
+
+export interface ICompetenciaNivel {
+    idCompetencia?: number;
+    nome: string;
+    nivel: NivelCompetencia;
 }

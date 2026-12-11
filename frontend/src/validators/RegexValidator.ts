@@ -16,6 +16,6 @@ export class RegexValidator {
 
     // Aceita palavras, acentos, C#, C++, hifens e espaços, separados obrigatoriamente por vírgula
     static tags(valor: string): boolean {
-        return /^[\w\u00C0-\u00FC#+\-\s]+(,[\w\u00C0-\u00FC#+\-\s]+)*$/.test(valor.trim());
+        return /^[\w\u00C0-\u00FC#+\-.\s]+(,[\w\u00C0-\u00FC#+\-.\s]+)*$/.test(valor.trim());
     }
 }

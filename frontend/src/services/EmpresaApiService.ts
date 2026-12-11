@@ -1,8 +1,9 @@
 import type { IEmpresa } from '../models';
 import type { ICrudService } from './interfaces/ICrudService';
+import { NUCLEO_API_URL } from '../config/api.ts';
 
 export class EmpresaApiService implements ICrudService<IEmpresa> {
-    private readonly API_URL = 'http://localhost:8080/api/empresas';
+    private readonly API_URL = `${NUCLEO_API_URL}/empresas`;
 
     async listar(): Promise<IEmpresa[]> {
         try {
